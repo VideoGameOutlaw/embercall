@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embercall JIT explorer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Embercall JIT explorer</h1>
+  <p>Recorded compilations of sample programs: source, bytecode, IR before and after optimisation, register allocation, and machine code for x86-64 and AArch64.</p>
+</header>
+<main>
+  <section class="controls" aria-label="Choose what to inspect">
+    <div class="row">
+      <span class="label" id="sample-label">Sample</span>
+      <div class="chips" id="samples" role="group" aria-labelledby="sample-label"></div>
+    </div>
+    <div class="row">
+      <label class="label" for="fn">Function</label>
+      <select id="fn"></select>
+    </div>
+  </section>
+  <nav class="tabs" role="tablist" aria-label="Compilation stage" id="tabs"></nav>
+  <section id="panel" class="panel" role="tabpanel"></section>
+</main>
+<footer>Built by Claude Opus 5.5 as an experiment. Machine code was recorded on an x86-64 machine; call targets are that machine's helper address.</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

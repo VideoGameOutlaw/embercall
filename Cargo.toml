@@ -1,0 +1,11 @@
+[package]
+name = "embercall"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "A small dynamic language with a bytecode interpreter and a method JIT for x86-64 and AArch64"
+
+[dependencies]
+
+[profile.release]
+debug = false

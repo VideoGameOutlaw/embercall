@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the pinned toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+      - run: uname -m
+      - run: cargo fmt --check
+      - run: cargo clippy --release --all-targets -- -D warnings
+      - name: Tests (native JIT on this runner's CPU, plus the AArch64 emulator)
+        run: cargo test --release
+      - name: Differential fuzzing, native backend
+        run: cargo run --release -- fuzz --count=2000
+      - name: Differential fuzzing, AArch64 emulator
+        run: cargo run --release -- fuzz --count=500 --a64-emu
+      - name: Benchmarks (interpreter vs JIT)
+        run: cargo run --release -- bench bench/*.ec
+      - name: Planted bugs are caught
+        run: sh scripts/planted-bugs.sh
